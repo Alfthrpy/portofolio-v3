@@ -28,10 +28,10 @@ export const projects: Project[] = [
   {
     slug: "tapera",
     name: "Tapera Risk Scoring",
-    desc: "Scores disaster and location risk for subsidized housing in Indonesia. Each lot is checked against flood, landslide, earthquake, terrain, and zoning data before a mortgage is decided. Built at Urbansolv.",
+    desc: "Scores disaster and location risk for subsidized housing in Indonesia. Each lot is checked against flood, landslide, earthquake, terrain, and zoning data before a mortgage is decided. Built at Urbansolv. Satellite imagery: Esri.",
     stack: "NestJS, TypeScript, PostgreSQL, PostGIS, Prisma, BullMQ, Redis",
     demo: false,
-    focus: "50% 0",
+    focus: "62% 0",
   },
   {
     slug: "purrstation",
@@ -47,8 +47,8 @@ export const projects: Project[] = [
     desc: "Turns a title into a draft academic paper in Word, with APA citations and references you can check. A crew of AI agents plans, writes, and reviews each section.",
     stack: "CrewAI, FastAPI, PostgreSQL, React, TypeScript, Tailwind CSS",
     web: "https://malas.alfthrpy.my.id",
-    demo: false,
-    focus: "12% 0",
+    demo: true,
+    focus: "10% 0",
   },
   {
     slug: "dalang",
@@ -56,8 +56,8 @@ export const projects: Project[] = [
     desc: "Indonesian text-to-speech for AI agents, running on a plain CPU. The LLM directs through MCP, giving each character a voice, emotion, emphasis, and pace.",
     stack: "Python, MCP, Supertonic 3, faster-whisper",
     repo: "https://github.com/Alfthrpy/dalang",
-    demo: false,
-    focus: "8% 0",
+    demo: true,
+    focus: "0% 0",
   },
   {
     slug: "gaksiapcpns",
@@ -66,8 +66,8 @@ export const projects: Project[] = [
     stack: "JavaScript, Cloudflare Workers, D1",
     web: "https://gaksiapcpns.alfthr378.workers.dev",
     repo: "https://github.com/Freefathircamp/gaksiapcpns",
-    demo: false,
-    focus: "0% 0",
+    demo: true,
+    focus: "33% 0",
   },
   {
     slug: "stud",
