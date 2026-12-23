@@ -1,6 +1,6 @@
 import "@/styles/globals.css";
-import { archivoBlack, workSans, spaceMono } from "@/constants/font";
-import { Chrome } from "@/components";
+import { hostGrotesk } from "@/constants/font";
+import { Navbar } from "@/components";
 
 export const metadata = {
   title: "Muhammad Rizki Al-Fathir — Backend & ML Engineer",
@@ -8,15 +8,14 @@ export const metadata = {
     "Backend and ML Engineer building high-throughput data platforms, agentic AI pipelines, and full-stack apps.",
 };
 
+export const viewport = { viewportFit: "cover" as const };
+
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={`${archivoBlack.variable} ${workSans.variable} ${spaceMono.variable} scroll-smooth`}
-    >
-      <head />
+    <html lang="en" className={hostGrotesk.variable}>
       <body>
-        <Chrome>{children}</Chrome>
+        <Navbar />
+        {children}
       </body>
     </html>
   );

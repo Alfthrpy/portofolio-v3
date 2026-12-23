@@ -1,0 +1,169 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import { CaretLeft, CaretRight, Pause, Play } from "@phosphor-icons/react";
+import { projectMedia, projects } from "@/utils/datas";
+
+const ROUND =
+  "flex h-[46px] w-[46px] items-center justify-center rounded-full transition-colors hover:bg-white/20";
+const TEXT =
+  "flex h-[46px] items-center rounded-full px-[18px] font-medium transition-colors hover:bg-white/20";
+
+type Props = {
+  index: number;
+  onSelect: (index: number) => void;
+  playing: boolean;
+  onToggle: () => void;
+};
+
+// Desktop: one project fills the stage, and its own colours light the room.
+export default function Player({ index, onSelect, playing, onToggle }: Props) {
+  // Only mount ambient layers that have been visited, so they can cross-fade.
+  const [seen, setSeen] = useState([index]);
+  if (!seen.includes(index)) setSeen([...seen, index]);
+
+  const total = projects.length;
+  const current = projects[index];
+  const media = projectMedia(current.slug);
+  const showDemo = playing && current.demo;
+
+  return (
+    <div className="gutter relative hidden min-h-screen flex-col items-center gap-6 overflow-hidden pb-7 pt-[102px] text-white md:flex">
+      {projects.map(
+        ({ slug }, i) =>
+          seen.includes(i) && (
+            <Image
+              key={slug}
+              src={projectMedia(slug).ambient}
+              alt=""
+              width={640}
+              height={360}
+              unoptimized
+              className={`absolute inset-0 h-full w-full scale-[1.08] object-cover transition-opacity duration-[900ms] motion-reduce:transition-none ${
+                i === index ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          )
+      )}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-black/50" />
+
+      <main className="relative flex w-[min(100%,max(320px,(100vh-344px)*1.95))] flex-col gap-[22px]">
+        <div className="relative aspect-[1.95] w-full overflow-hidden rounded-[28px] bg-[#111] shadow-[0_40px_110px_rgba(0,0,0,.34)]">
+          <Image
+            key={current.slug}
+            src={media.image}
+            alt={`${current.name} screenshot`}
+            fill
+            priority
+            sizes="(max-width: 1200px) 92vw, 1200px"
+            className="object-cover object-top"
+          />
+          {showDemo && (
+            <Image
+              key={media.demo}
+              src={media.demo}
+              alt={`${current.name} demo recording`}
+              fill
+              unoptimized
+              className="object-cover object-top"
+            />
+          )}
+          <div className="glass absolute bottom-[18px] left-1/2 flex -translate-x-1/2 gap-0.5 whitespace-nowrap rounded-full p-[5px]">
+            <button
+              type="button"
+              aria-label="Previous project"
+              onClick={() => onSelect((index + total - 1) % total)}
+              className={ROUND}
+            >
+              <CaretLeft size={22} />
+            </button>
+            {current.demo && (
+              <button
+                type="button"
+                aria-label={playing ? "Pause demo" : "Play demo"}
+                onClick={onToggle}
+                className={ROUND}
+              >
+                {playing ? (
+                  <Pause size={22} weight="fill" />
+                ) : (
+                  <Play size={22} weight="fill" />
+                )}
+              </button>
+            )}
+            <button
+              type="button"
+              aria-label="Next project"
+              onClick={() => onSelect((index + 1) % total)}
+              className={ROUND}
+            >
+              <CaretRight size={22} />
+            </button>
+            {current.web && (
+              <a
+                href={current.web}
+                target="_blank"
+                rel="noreferrer"
+                className={TEXT}
+              >
+                Visit
+              </a>
+            )}
+            <a
+              href={current.repo}
+              target="_blank"
+              rel="noreferrer"
+              className={TEXT}
+            >
+              Code
+            </a>
+          </div>
+        </div>
+
+        <div
+          aria-live="polite"
+          className="flex min-h-[104px] flex-wrap items-start justify-between gap-x-12 gap-y-2.5"
+        >
+          <h1 className="text-[clamp(2.125rem,3.6vw,3.25rem)] font-medium leading-[1.02] tracking-[-0.035em]">
+            {current.name}
+          </h1>
+          <div className="flex flex-[0_1_540px] flex-col gap-1.5 text-base leading-normal">
+            <p className="text-pretty">{current.desc}</p>
+            <p className="text-[15px] text-white/80">{current.stack}</p>
+          </div>
+        </div>
+      </main>
+
+      <div
+        role="group"
+        aria-label="All projects"
+        className="no-scrollbar relative mt-auto flex max-w-full gap-2 overflow-x-auto p-1"
+      >
+        {projects.map((project, i) => (
+          <button
+            key={project.slug}
+            type="button"
+            aria-label={project.name}
+            aria-pressed={i === index}
+            onClick={() => onSelect(i)}
+            className={`relative h-[52px] w-[88px] shrink-0 overflow-hidden rounded-xl transition-opacity ${
+              i === index
+                ? "ring-2 ring-white"
+                : "opacity-60 hover:opacity-100"
+            }`}
+          >
+            <Image
+              src={projectMedia(project.slug).image}
+              alt=""
+              fill
+              sizes="100px"
+              className="object-cover"
+              style={{ objectPosition: project.focus }}
+            />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

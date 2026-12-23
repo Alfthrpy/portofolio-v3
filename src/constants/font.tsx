@@ -1,22 +1,10 @@
-import { Archivo_Black, Work_Sans, Space_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
-export const archivoBlack = Archivo_Black({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-archivo-black",
-  display: "swap",
-});
-
-export const workSans = Work_Sans({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-work-sans",
-  display: "swap",
-});
-
-export const spaceMono = Space_Mono({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  variable: "--font-space-mono",
+// Host Grotesk (OFL), latin subset. Self-hosted because the font list bundled
+// with Next 14 does not include it yet.
+export const hostGrotesk = localFont({
+  src: "../fonts/HostGrotesk-latin.woff2",
+  weight: "400 600",
+  variable: "--font-host-grotesk",
   display: "swap",
 });

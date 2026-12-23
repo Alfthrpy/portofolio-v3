@@ -4,29 +4,17 @@ const defaultTheme = require("tailwindcss/defaultTheme");
 module.exports = {
   content: ["./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
-    container: {
-      center: true,
-      padding: {
-        DEFAULT: "1.5rem",
-        sm: "2rem",
-        md: "3rem",
-        lg: "6.2rem",
-      },
-    },
     extend: {
+      // The interface itself stays neutral. Every other colour on the site
+      // comes from the photo or screenshot on screen.
       colors: {
-        // RawBlock: raw black on white. No grays, no tints.
-        ink: "#000000",
-        paper: "#FFFFFF",
-        success: "#008000",
-        warning: "#FFA500",
-        error: "#FF0000",
-        sunken: "#F0F0F0",
+        night: "#0e0d0b",
+        bone: "#f6f3ec",
+        sand: "#e6dace",
+        umber: { DEFAULT: "#2a2118", soft: "#5f5346" },
       },
       fontFamily: {
-        display: ["var(--font-archivo-black)", ...defaultTheme.fontFamily.sans],
-        sans: ["var(--font-work-sans)", ...defaultTheme.fontFamily.sans],
-        mono: ["var(--font-space-mono)", ...defaultTheme.fontFamily.mono],
+        sans: ["var(--font-host-grotesk)", ...defaultTheme.fontFamily.sans],
       },
     },
   },
