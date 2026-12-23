@@ -6,6 +6,8 @@ import Image from "next/image";
 import { CaretLeft, CaretRight, Pause, Play } from "@phosphor-icons/react";
 import { projectMedia, projects } from "@/utils/datas";
 
+const BAR =
+  "glass absolute bottom-[18px] flex gap-0.5 whitespace-nowrap rounded-full p-[5px]";
 const ROUND =
   "press flex h-[46px] w-[46px] items-center justify-center rounded-full hover:bg-white/20";
 const TEXT =
@@ -59,7 +61,7 @@ export default function Player({ index, onSelect, playing, onToggle }: Props) {
       )}
       <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-black/50" />
 
-      <main className="relative flex w-[min(100%,max(320px,(100vh-344px)*1.95))] flex-col gap-[22px]">
+      <main className="relative flex w-[min(100%,max(520px,(100vh-344px)*1.95))] flex-col gap-[22px]">
         <div className="relative aspect-[1.95] w-full overflow-hidden rounded-[28px] bg-[#111] shadow-[0_40px_110px_rgba(0,0,0,.34)]">
           {previous && (
             <Image
@@ -92,7 +94,9 @@ export default function Player({ index, onSelect, playing, onToggle }: Props) {
               style={from}
             />
           )}
-          <div className="glass absolute bottom-[18px] left-1/2 flex -translate-x-1/2 gap-0.5 whitespace-nowrap rounded-full p-[5px]">
+          {/* These three never move, so clicking Next repeatedly is safe. The
+              links sit in their own corner, away from that spot. */}
+          <div className={`${BAR} left-1/2 -translate-x-1/2`}>
             <button
               type="button"
               aria-label="Previous project"
@@ -101,20 +105,19 @@ export default function Player({ index, onSelect, playing, onToggle }: Props) {
             >
               <CaretLeft size={22} />
             </button>
-            {current.demo && (
-              <button
-                type="button"
-                aria-label={playing ? "Pause demo" : "Play demo"}
-                onClick={onToggle}
-                className={ROUND}
-              >
-                {playing ? (
-                  <Pause key="pause" size={22} weight="fill" className="pop" />
-                ) : (
-                  <Play key="play" size={22} weight="fill" className="pop" />
-                )}
-              </button>
-            )}
+            <button
+              type="button"
+              aria-label={showDemo ? "Pause demo" : "Play demo"}
+              disabled={!current.demo}
+              onClick={onToggle}
+              className={`${ROUND} disabled:pointer-events-none disabled:opacity-30`}
+            >
+              {showDemo ? (
+                <Pause key="pause" size={22} weight="fill" className="pop" />
+              ) : (
+                <Play key="play" size={22} weight="fill" className="pop" />
+              )}
+            </button>
             <button
               type="button"
               aria-label="Next project"
@@ -123,25 +126,31 @@ export default function Player({ index, onSelect, playing, onToggle }: Props) {
             >
               <CaretRight size={22} />
             </button>
-            {current.web && (
-              <a
-                href={current.web}
-                target="_blank"
-                rel="noreferrer"
-                className={TEXT}
-              >
-                Visit
-              </a>
-            )}
-            <a
-              href={current.repo}
-              target="_blank"
-              rel="noreferrer"
-              className={TEXT}
-            >
-              Code
-            </a>
           </div>
+          {(current.web || current.repo) && (
+            <div className={`${BAR} right-[18px]`}>
+              {current.web && (
+                <a
+                  href={current.web}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={TEXT}
+                >
+                  Visit
+                </a>
+              )}
+              {current.repo && (
+                <a
+                  href={current.repo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={TEXT}
+                >
+                  Code
+                </a>
+              )}
+            </div>
+          )}
         </div>
 
         <div aria-live="polite">

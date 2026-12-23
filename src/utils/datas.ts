@@ -4,7 +4,8 @@ export type Project = {
   desc: string;
   stack: string;
   web?: string;
-  repo: string;
+  /** Leave out when the repository is private. */
+  repo?: string;
   /** Has a looping screen recording at /projects/{slug}-demo.webp. */
   demo: boolean;
   /** object-position used when the screenshot is cropped to a phone or thumbnail. */
@@ -25,19 +26,55 @@ export const projectMedia = (slug: string) => ({
 
 export const projects: Project[] = [
   {
+    slug: "tapera",
+    name: "Tapera Risk Scoring",
+    desc: "Scores disaster and location risk for subsidized housing in Indonesia. Each lot is checked against flood, landslide, earthquake, terrain, and zoning data before a mortgage is decided. Built at Urbansolv. Satellite imagery: Esri.",
+    stack: "NestJS, TypeScript, PostgreSQL, PostGIS, Prisma, BullMQ, Redis",
+    demo: false,
+    focus: "62% 0",
+  },
+  {
     slug: "purrstation",
     name: "Purrstation",
     desc: "Real-time monitoring dashboard for IoT cat feeders, covering devices, user insights, notifications, and admin management for a subscription service.",
     stack: "TanStack Start, React, TypeScript, Socket.IO, Radix UI, Node.js",
-    repo: "https://github.com/purrstations/purrstation-dashboard",
     demo: false,
     focus: "58% 0",
+  },
+  {
+    slug: "malas",
+    name: "MALAS",
+    desc: "Turns a title into a draft academic paper in Word, with APA citations and references you can check. A crew of AI agents plans, writes, and reviews each section.",
+    stack: "CrewAI, FastAPI, PostgreSQL, React, TypeScript, Tailwind CSS",
+    web: "https://malas.alfthrpy.my.id",
+    demo: true,
+    focus: "10% 0",
+  },
+  {
+    slug: "dalang",
+    name: "Dalang",
+    desc: "Indonesian text-to-speech for AI agents, running on a plain CPU. The LLM directs through MCP, giving each character a voice, emotion, emphasis, and pace.",
+    stack: "Python, MCP, Supertonic 3, faster-whisper",
+    repo: "https://github.com/Alfthrpy/dalang",
+    demo: true,
+    focus: "0% 0",
+  },
+  {
+    slug: "gaksiapcpns",
+    name: "Gak Siap CPNS",
+    desc: "Free practice for Indonesia’s civil service exam, with full mock tests, explanations that play step by step, and a shared 3D exam room.",
+    stack: "JavaScript, Cloudflare Workers, D1",
+    web: "https://gaksiapcpns.alfthr378.workers.dev",
+    repo: "https://github.com/Freefathircamp/gaksiapcpns",
+    demo: true,
+    focus: "33% 0",
   },
   {
     slug: "stud",
     name: "STUD",
     desc: "My undergraduate thesis. A multi-agent AI pipeline that breaks courses into atomic concepts, then generates RAG-grounded slide decks.",
-    stack: "Python, CrewAI, ChromaDB, Streamlit, Docling, Sentence Transformers",
+    stack:
+      "Python, CrewAI, ChromaDB, Streamlit, Docling, Sentence Transformers",
     repo: "https://github.com/Alfthrpy/STUD",
     demo: true,
     focus: "0% 0",
@@ -92,15 +129,6 @@ export const projects: Project[] = [
     focus: "0% 0",
   },
   {
-    slug: "iris",
-    name: "Iris Classifier",
-    desc: "Desktop app that predicts the species of an iris flower from its petal and sepal measurements.",
-    stack: "Python, Tkinter, scikit-learn",
-    repo: "https://github.com/Alfthrpy/iris-classifier-apps",
-    demo: true,
-    focus: "50% 100%",
-  },
-  {
     slug: "ebuddy",
     name: "EBuddy",
     desc: "Helps government agencies create letters, attendance records, and out-of-office reports. Built for a Software Engineering project.",
@@ -108,35 +136,5 @@ export const projects: Project[] = [
     repo: "https://github.com/Alfthrpy/ebuddy-rpl",
     demo: true,
     focus: "50% 0",
-  },
-  {
-    slug: "sendthepict",
-    name: "SendThePict",
-    desc: "Send anonymous messages or letters to someone, attached to a picture.",
-    stack: "Webpack, Axios, Tailwind CSS, daisyUI",
-    web: "https://sendthepict.vercel.app/",
-    repo: "https://github.com/alfthrpy/sendthepict",
-    demo: true,
-    focus: "50% 0",
-  },
-  {
-    slug: "tts",
-    name: "TTS Apps",
-    desc: "Interactive platform for solving crossword puzzles, made for a university assignment.",
-    stack: "Next.js, React, Tailwind CSS, daisyUI",
-    web: "https://tts-app-eta.vercel.app/",
-    repo: "https://github.com/alfthrpy/tts-app",
-    demo: true,
-    focus: "50% 0",
-  },
-  {
-    slug: "mikku",
-    name: "Mikku",
-    desc: "Stories, games, and age-appropriate content that support social-emotional development for children aged 3 to 4.",
-    stack: "Next.js, React, daisyUI, Tailwind CSS",
-    web: "https://mikku-inky.vercel.app/",
-    repo: "https://github.com/alfthrpy/mikku",
-    demo: true,
-    focus: "50% 40%",
   },
 ];

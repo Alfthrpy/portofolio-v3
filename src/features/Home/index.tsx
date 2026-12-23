@@ -3,7 +3,7 @@ import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { Footer, Reveal } from "@/components";
 import { CV_URL } from "@/constants/components";
-import { projectMedia } from "@/utils/datas";
+import { projectMedia, projects } from "@/utils/datas";
 
 const HERO_ALT =
   "Muhammad Rizki Al-Fathir working on a laptop at an outdoor café";
@@ -134,15 +134,15 @@ const SelectedProjects: FC = () => (
       className="relative flex flex-col gap-x-[clamp(28px,3.4vw,52px)] gap-y-6 lg:flex-row lg:items-end"
     >
       <div className="relative lg:w-[62%]">
-        <Ambient slug="purrstation" />
+        <Ambient slug="tapera" />
         <Link
-          href="/projects#purrstation"
+          href="/projects#tapera"
           tabIndex={-1}
           aria-hidden
           className="group relative z-10 block aspect-[1.95] overflow-hidden rounded-[28px]"
         >
           <Image
-            src={projectMedia("purrstation").image}
+            src={projectMedia("tapera").image}
             alt=""
             fill
             sizes="(max-width: 1023px) 92vw, 58vw"
@@ -152,14 +152,15 @@ const SelectedProjects: FC = () => (
       </div>
       <div className="relative z-10 flex flex-1 flex-col items-start gap-3">
         <h2 className="text-[clamp(1.75rem,3.4vw,3rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-          Purrstation
+          Tapera Risk Scoring
         </h2>
         <p className="text-pretty max-w-[32em]">
-          Real-time monitoring for IoT cat feeders: device status, user
-          insights, notifications, and admin tools for a subscription service.
+          Scores disaster and location risk for subsidized housing in Indonesia,
+          lot by lot, before a mortgage is decided. I build the backend at
+          Urbansolv.
         </p>
         <Link
-          href="/projects#purrstation"
+          href="/projects#tapera"
           className="pill glass glass-thin mt-3 hover:bg-white/20"
         >
           Open project
@@ -169,24 +170,24 @@ const SelectedProjects: FC = () => (
 
     <div className="flex flex-wrap gap-x-[clamp(24px,3vw,44px)] gap-y-[clamp(56px,6vw,72px)]">
       <SmallProject
+        slug="purrstation"
+        name="Purrstation"
+        alt="Purrstation dashboard showing a live camera feed of a cat at the feeder"
+        focus="0% 0"
+        className="flex-[1.35_1_440px]"
+      >
+        Real-time monitoring for IoT cat feeders: device status, user insights,
+        notifications, and admin tools for a subscription service.
+      </SmallProject>
+      <SmallProject
         slug="tenangin"
         name="Tenangin"
         alt="Tenangin landing page"
-        focus="33% 0"
-        className="flex-[1.35_1_440px]"
+        focus="9% 0"
+        className="flex-[1_1_320px]"
       >
         Mental health platform with a counselor chatbot and mood tracking. Gold
         medal, IICYMS 2025.
-      </SmallProject>
-      <SmallProject
-        slug="searchmantic"
-        name="Searchmantic Hadits"
-        alt="Searchmantic Hadits search results"
-        focus="50% 0"
-        className="flex-[1_1_320px]"
-      >
-        A semantic search engine that helps people find hadith quickly and
-        accurately.
       </SmallProject>
     </div>
 
@@ -194,7 +195,7 @@ const SelectedProjects: FC = () => (
       href="/projects"
       className="pill glass glass-thin relative z-10 self-center hover:bg-white/20"
     >
-      All 12 projects
+      All {projects.length} projects
     </Link>
   </section>
 );
