@@ -183,7 +183,7 @@ const SelectedProjects: FC = () => (
         slug="tenangin"
         name="Tenangin"
         alt="Tenangin landing page"
-        focus="33% 0"
+        focus="9% 0"
         className="flex-[1_1_320px]"
       >
         Mental health platform with a counselor chatbot and mood tracking. Gold
