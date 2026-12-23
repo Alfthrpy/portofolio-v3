@@ -30,7 +30,7 @@ export const projects: Project[] = [
     name: "Tapera Risk Scoring",
     desc: "Scores disaster and location risk for subsidized housing in Indonesia. Each lot is checked against flood, landslide, earthquake, terrain, and zoning data before a mortgage is decided. Built at Urbansolv. Satellite imagery: Esri.",
     stack: "NestJS, TypeScript, PostgreSQL, PostGIS, Prisma, BullMQ, Redis",
-    demo: false,
+    demo: true,
     focus: "62% 0",
   },
   {
