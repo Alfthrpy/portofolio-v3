@@ -3,9 +3,12 @@
 Personal portfolio of **Muhammad Rizki Al-Fathir** — Backend & ML Engineer.
 Built with [Next.js](https://nextjs.org/) 14, React 18, Tailwind CSS 3.
 
-Design system: **RawBlock** — brutalist, black-on-white. Thick borders,
-zero border radius, zero shadows, Archivo Black / Work Sans / Space Mono.
-No polish on purpose.
+Design: immersive and content-first. Photos and screenshots fill the screen,
+glass controls float on top, and the background light is sampled from whatever
+is on display. One typeface (Host Grotesk), no accent colour of its own.
+
+To add a project, put its media in `public/projects` and describe it in
+`src/utils/datas.ts`.
 
 ## Getting Started
 

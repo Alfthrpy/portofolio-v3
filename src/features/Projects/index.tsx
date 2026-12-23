@@ -1,28 +1,36 @@
-import type { FC } from "react";
-import {
-  ProjectGetInTouchSection,
-  ProjectListProjectSection,
-} from "./section";
-import { Reveal } from "@/components";
+"use client";
 
-const Project: FC = () => {
+import { useEffect, useState } from "react";
+import { projects } from "@/utils/datas";
+import Feed from "./Feed";
+import Player from "./Player";
+import { useDemoPlayback } from "./useDemoPlayback";
+
+export default function Projects() {
+  const [index, setIndex] = useState(0);
+  const { playing, toggle } = useDemoPlayback();
+
+  // /projects#tenangin opens on that project. The feed is anchored natively.
+  useEffect(() => {
+    const sync = () => {
+      const slug = window.location.hash.slice(1);
+      const found = projects.findIndex((project) => project.slug === slug);
+      if (found >= 0) setIndex(found);
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
   return (
-    <div className="mt-32 flex flex-col md:mt-40">
-      <Reveal>
-        <h1 className="mt-2 font-display text-[40px] leading-[1.0] text-ink md:text-[64px]">
-          Past Project Experience
-        </h1>
-      </Reveal>
-      <Reveal delay={0.08}>
-        <p className="mt-4 max-w-[60ch] border-l-[5px] border-ink pl-4 text-base leading-[1.6] text-ink">
-          Explore how I consistently delivered maximum results in my previous
-          projects.
-        </p>
-      </Reveal>
-      <ProjectListProjectSection />
-      <ProjectGetInTouchSection />
-    </div>
+    <>
+      <Player
+        index={index}
+        onSelect={setIndex}
+        playing={playing}
+        onToggle={toggle}
+      />
+      <Feed playing={playing} onToggle={toggle} />
+    </>
   );
-};
-
-export default Project;
+}

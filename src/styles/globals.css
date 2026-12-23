@@ -2,101 +2,89 @@
 @tailwind components;
 @tailwind utilities;
 
-/* RawBlock base: black on white, square everything, no shadows. */
-
-body {
-  @apply bg-paper font-sans text-ink antialiased;
-}
-
-::selection {
-  background: #000000;
-  color: #ffffff;
-}
-
-::-webkit-scrollbar {
-  width: 12px;
-}
-::-webkit-scrollbar-track {
-  background: #ffffff;
-  border-left: 3px solid #000000;
-}
-::-webkit-scrollbar-thumb {
-  background: #000000;
-}
-
 @layer base {
+  body {
+    @apply bg-night font-sans text-[17px] leading-[1.55] text-bone antialiased;
+  }
+
   a:focus-visible,
   button:focus-visible {
-    outline: 3px solid #000000;
-    outline-offset: 2px;
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 }
 
 @layer components {
-  /* Inline content link: black underline. Hover inverts. */
-  .text-underline {
-    @apply cursor-pointer text-ink underline decoration-2 underline-offset-2;
-  }
-  .text-underline:hover {
-    @apply bg-ink text-paper no-underline;
+  .gutter {
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
   }
 
-  /* RawBlock Primary button: black fill, white text, 3px border, square. */
-  .btn-primary {
-    @apply inline-block border-[3px] border-ink bg-ink px-10 py-4 text-sm font-semibold uppercase tracking-[2px] text-paper;
-  }
-  .btn-primary:hover {
-    @apply bg-paper text-ink;
-  }
-  .btn-primary:active {
-    @apply border-[5px] bg-ink text-paper;
-  }
-
-  /* RawBlock Secondary button: white fill, black text, 3px border. */
-  .btn-secondary {
-    @apply inline-block border-[3px] border-ink bg-paper px-10 py-4 text-sm font-semibold uppercase tracking-[2px] text-ink;
-  }
-  .btn-secondary:hover {
-    @apply bg-ink text-paper;
+  /* Glass controls. The tint is dark enough for white text to stay readable
+     over a white screenshot. */
+  .glass {
+    background-color: rgba(20, 19, 17, 0.6);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    backdrop-filter: blur(22px) saturate(170%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.13),
+      0 12px 32px rgba(0, 0, 0, 0.18);
   }
 
-  /* RawBlock Ghost button: no border, underline, hover inverts. */
-  .btn-ghost {
-    @apply underline underline-offset-4 text-ink;
-  }
-  .btn-ghost:hover {
-    @apply bg-ink text-paper no-underline;
+  /* Thinner tint, for glass that only ever sits over dark imagery. */
+  .glass-thin {
+    background-color: rgba(24, 22, 18, 0.34);
   }
 
-  /* RawBlock Filter chip: 2px border, square, uppercase mono. */
-  .chip {
-    @apply border-2 border-ink bg-paper px-3 py-1 font-mono text-[11px] uppercase tracking-[1px] text-ink;
-  }
-  .chip-active {
-    @apply bg-ink text-paper;
+  .glass-light {
+    background-color: rgba(255, 255, 255, 0.34);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    backdrop-filter: blur(22px) saturate(170%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+      0 12px 32px rgba(70, 50, 30, 0.12);
   }
 
-  /* RawBlock section label: Archivo Black 14px uppercase. */
-  .section-label {
-    @apply font-display text-sm uppercase tracking-[2px] text-ink;
+  .pill {
+    @apply inline-flex h-[50px] items-center rounded-full px-6 text-base font-medium transition-colors;
+  }
+
+  .heading {
+    @apply text-[clamp(2rem,3.4vw,3rem)] font-medium leading-[1.05] tracking-[-0.035em];
+  }
+
+  .link {
+    @apply underline underline-offset-[3px];
+  }
+
+  /* A bar that floats over scrolling text needs a denser tint. */
+  @media (max-width: 767px) {
+    .glass-bar {
+      background-color: rgba(250, 244, 237, 0.78);
+    }
+  }
+
+  /* Built into Tailwind from 3.4. */
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 
-/* RawBlock loader: blinking black square. No spinners, no curves. */
-.rb-loader {
-  display: inline-block;
-  width: 32px;
-  height: 32px;
-  background: #000000;
-  animation: rb-blink 0.8s steps(2, start) infinite;
-}
-@keyframes rb-blink {
-  50% {
-    opacity: 0.15;
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-thin {
+    background-color: #1c1a17;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rb-loader {
-    animation: none;
+  .glass-light {
+    background-color: #f4ebe1;
   }
 }
