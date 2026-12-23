@@ -114,15 +114,17 @@ export default function Feed({ playing, onToggle }: Props) {
                     <ArrowUpRight size={22} />
                   </a>
                 )}
-                <a
-                  href={project.repo}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${project.name} source code`}
-                  className={RAIL}
-                >
-                  <Code size={22} />
-                </a>
+                {project.repo && (
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${project.name} source code`}
+                    className={RAIL}
+                  >
+                    <Code size={22} />
+                  </a>
+                )}
               </div>
               <h2 className="feed-item text-[34px] font-medium leading-[1.05] tracking-[-0.035em] [--i:60]">
                 {project.name}

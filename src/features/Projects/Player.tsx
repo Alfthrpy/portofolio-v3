@@ -133,14 +133,16 @@ export default function Player({ index, onSelect, playing, onToggle }: Props) {
                 Visit
               </a>
             )}
-            <a
-              href={current.repo}
-              target="_blank"
-              rel="noreferrer"
-              className={TEXT}
-            >
-              Code
-            </a>
+            {current.repo && (
+              <a
+                href={current.repo}
+                target="_blank"
+                rel="noreferrer"
+                className={TEXT}
+              >
+                Code
+              </a>
+            )}
           </div>
         </div>
 
