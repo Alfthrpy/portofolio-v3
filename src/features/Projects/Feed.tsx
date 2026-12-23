@@ -6,7 +6,7 @@ import { ArrowUpRight, Code, Pause, Play } from "@phosphor-icons/react";
 import { projectMedia, projects } from "@/utils/datas";
 
 const RAIL =
-  "glass flex h-[52px] w-[52px] items-center justify-center rounded-full";
+  "glass press flex h-[52px] w-[52px] items-center justify-center rounded-full";
 
 type Props = { playing: boolean; onToggle: () => void };
 
@@ -45,6 +45,7 @@ export default function Feed({ playing, onToggle }: Props) {
             key={project.slug}
             id={project.slug}
             data-index={i}
+            data-off={active !== -1 && i !== active}
             className="relative h-[100dvh] snap-start snap-always overflow-hidden"
           >
             <Image
@@ -77,7 +78,7 @@ export default function Feed({ playing, onToggle }: Props) {
             <div className="absolute inset-x-0 bottom-0 h-[52%] bg-[linear-gradient(to_top,rgba(10,10,10,.66)_30%,transparent)]" />
 
             <div className="absolute inset-x-0 bottom-[104px] flex flex-col gap-2 px-5">
-              <div className="-mr-1.5 mb-1 flex flex-col gap-3 self-end">
+              <div className="feed-item -mr-1.5 mb-1 flex flex-col gap-3 self-end">
                 {project.demo && (
                   <button
                     type="button"
@@ -86,9 +87,19 @@ export default function Feed({ playing, onToggle }: Props) {
                     className={RAIL}
                   >
                     {playing ? (
-                      <Pause size={22} weight="fill" />
+                      <Pause
+                        key="pause"
+                        size={22}
+                        weight="fill"
+                        className="pop"
+                      />
                     ) : (
-                      <Play size={22} weight="fill" />
+                      <Play
+                        key="play"
+                        size={22}
+                        weight="fill"
+                        className="pop"
+                      />
                     )}
                   </button>
                 )}
@@ -113,13 +124,13 @@ export default function Feed({ playing, onToggle }: Props) {
                   <Code size={22} />
                 </a>
               </div>
-              <h2 className="text-[34px] font-medium leading-[1.05] tracking-[-0.035em]">
+              <h2 className="feed-item text-[34px] font-medium leading-[1.05] tracking-[-0.035em] [--i:60]">
                 {project.name}
               </h2>
-              <p className="text-pretty text-base leading-[1.45]">
+              <p className="feed-item text-pretty text-base leading-[1.45] [--i:120]">
                 {project.desc}
               </p>
-              <p className="text-sm leading-[1.4] text-white/80">
+              <p className="feed-item text-sm leading-[1.4] text-white/80 [--i:180]">
                 {project.stack}
               </p>
             </div>
